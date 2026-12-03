@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-it"
+version = "2.0.0"
+description = "Production-hardened Hybrid RAG pipeline (FAISS + BM25 + RRF) for Italian technical IT documentation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.1,<2.0.0",
+    "numpy>=2.0.0,<3.0.0",
+    "faiss-cpu>=1.9.0,<2.0.0",
+    "rank-bm25>=0.2.2,<1.0.0",
+    "openai>=1.50.0,<4.0.0",
+    "google-genai>=1.0.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+    "pip-audit>=2.7.0,<3.0.0",
+]
+
+[project.scripts]
+rag-it = "rag_it.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-q -p no:faulthandler"
